@@ -1,0 +1,604 @@
+/* =============================================================================
+   Expense & Budget Visualizer — style.css
+   Responsive layout, WCAG AA contrast (≥4.5:1), consistent typography,
+   hover/active/focus styles for all interactive elements.
+   ============================================================================= */
+
+/* ---- Reset & Box Model ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- CSS Custom Properties ---- */
+:root {
+  /* Colors — all text/bg combos meet WCAG AA 4.5:1 */
+  --color-bg:           #f5f7fa;   /* page background */
+  --color-surface:      #ffffff;   /* card/section background */
+  --color-border:       #d1d5db;   /* subtle borders */
+  --color-text:         #1a1a2e;   /* primary text — contrast ~14:1 on white */
+  --color-text-muted:   #4b5563;   /* secondary text — contrast ~7:1 on white */
+  --color-primary:      #1d4ed8;   /* primary action — contrast ~5.9:1 on white */
+  --color-primary-dark: #1e40af;   /* hover/active primary */
+  --color-secondary:    #374151;   /* secondary action — contrast ~11:1 on white */
+  --color-secondary-dark: #1f2937;
+  --color-danger:       #b91c1c;   /* delete/error — contrast ~5.5:1 on white */
+  --color-danger-dark:  #991b1b;
+  --color-success-bg:   #dcfce7;
+  --color-success-text: #14532d;   /* contrast ~9:1 on success-bg */
+  --color-error-bg:     #fee2e2;
+  --color-error-text:   #7f1d1d;   /* contrast ~8:1 on error-bg */
+  --color-info-bg:      #dbeafe;
+  --color-info-text:    #1e3a8a;   /* contrast ~8:1 on info-bg */
+
+  /* Typography */
+  --font-family:   'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-size-base: 1rem;          /* 16px */
+  --font-size-sm:   0.875rem;      /* 14px */
+  --font-size-lg:   1.125rem;      /* 18px */
+  --font-size-xl:   1.5rem;        /* 24px */
+  --font-size-2xl:  1.875rem;      /* 30px */
+  --line-height:    1.6;
+
+  /* Spacing */
+  --space-xs:  0.25rem;
+  --space-sm:  0.5rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2rem;
+
+  /* Borders & Shadows */
+  --radius:     6px;
+  --radius-lg:  10px;
+  --shadow-sm:  0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md:  0 4px 12px rgba(0, 0, 0, 0.10);
+
+  /* Transaction list scroll */
+  --list-row-height:    3.5rem;    /* approximate height of one row */
+  --list-max-rows:      5;
+}
+
+/* ---- Base ---- */
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  min-height: 100vh;
+}
+
+/* ---- Accessibility: screen-reader only ---- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =============================================================================
+   HEADER
+   ============================================================================= */
+header {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  padding: var(--space-md) var(--space-xl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  box-shadow: var(--shadow-md);
+}
+
+header h1 {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+#balance-display {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  background-color: rgba(255, 255, 255, 0.15);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius);
+  min-width: 8rem;
+  text-align: right;
+}
+
+/* =============================================================================
+   MAIN LAYOUT
+   ============================================================================= */
+main {
+  max-width: 900px;
+  margin: var(--space-xl) auto;
+  padding: 0 var(--space-md);
+  display: grid;
+  gap: var(--space-lg);
+}
+
+/* =============================================================================
+   SECTION CARDS
+   ============================================================================= */
+section {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+section h2 {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 2px solid var(--color-border);
+}
+
+/* =============================================================================
+   FORM ELEMENTS — shared styles
+   ============================================================================= */
+label {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--space-xs);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="month"],
+select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
+  line-height: var(--line-height);
+}
+
+input[type="text"]:hover,
+input[type="number"]:hover,
+input[type="month"]:hover,
+select:hover {
+  border-color: var(--color-primary);
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="month"]:focus,
+select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.25);
+}
+
+input[type="text"]:active,
+input[type="number"]:active,
+input[type="month"]:active,
+select:active {
+  border-color: var(--color-primary-dark);
+}
+
+/* Remove number input spinners for cleaner look (optional) */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+/* =============================================================================
+   BUTTONS
+   ============================================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.25rem;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+  outline: none;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.4);
+}
+
+/* Primary button */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:active {
+  background-color: var(--color-primary-dark);
+  transform: translateY(1px);
+}
+
+/* Secondary button */
+.btn-secondary {
+  background-color: var(--color-secondary);
+  color: #ffffff;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-secondary-dark);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:active {
+  background-color: var(--color-secondary-dark);
+  transform: translateY(1px);
+}
+
+/* =============================================================================
+   SECTION: Form Input Transaksi (#form-section)
+   ============================================================================= */
+#form-section .form-group {
+  margin-bottom: var(--space-md);
+}
+
+#transaction-form button[type="submit"] {
+  margin-top: var(--space-sm);
+  width: 100%;
+}
+
+#form-error {
+  margin-top: var(--space-sm);
+  font-size: var(--font-size-sm);
+  min-height: 1.4em;
+}
+
+/* =============================================================================
+   SECTION: Kategori Kustom (#category-section)
+   ============================================================================= */
+.category-input-row {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.category-input-row input {
+  flex: 1 1 200px;
+}
+
+.category-input-row .btn {
+  flex-shrink: 0;
+}
+
+#category-message {
+  margin-top: var(--space-sm);
+  font-size: var(--font-size-sm);
+  min-height: 1.4em;
+}
+
+/* =============================================================================
+   SECTION: Monthly Summary (#summary-section)
+   ============================================================================= */
+.summary-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-md);
+}
+
+.summary-row label {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+.summary-row input[type="month"] {
+  width: auto;
+  flex: 1 1 160px;
+}
+
+#monthly-total {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* =============================================================================
+   SECTION: Chart (#chart-section)
+   ============================================================================= */
+.chart-wrapper {
+  position: relative;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+#expense-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#chart-empty-msg {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  padding: var(--space-xl) 0;
+}
+
+/* =============================================================================
+   SECTION: Transaction List (#list-section)
+   ============================================================================= */
+#sort-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  flex-wrap: wrap;
+}
+
+#sort-controls label {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+#sort-select {
+  width: auto;
+  flex: 1 1 220px;
+}
+
+/* Scrollable transaction list — max ~5 rows then scroll */
+#transaction-list {
+  max-height: calc(var(--list-row-height) * var(--list-max-rows) + 1rem);
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+}
+
+/* Scrollbar styling (Webkit) */
+#transaction-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+#transaction-list::-webkit-scrollbar-track {
+  background: var(--color-bg);
+  border-radius: var(--radius);
+}
+
+#transaction-list::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  border-radius: var(--radius);
+}
+
+/* =============================================================================
+   TRANSACTION ROW (.transaction-row)
+   ============================================================================= */
+.transaction-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.6rem var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  transition: background-color 0.12s ease;
+  flex-wrap: wrap;
+}
+
+.transaction-row:last-child {
+  border-bottom: none;
+}
+
+.transaction-row:hover {
+  background-color: #f0f4ff;
+}
+
+.transaction-name {
+  flex: 2 1 120px;
+  font-weight: 600;
+  color: var(--color-text);
+  word-break: break-word;
+}
+
+.transaction-amount {
+  flex: 1 1 90px;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.transaction-category {
+  flex: 1 1 80px;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.transaction-date {
+  flex: 0 0 90px;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* =============================================================================
+   DELETE BUTTON (.delete-btn)
+   ============================================================================= */
+.delete-btn {
+  flex-shrink: 0;
+  padding: 0.25rem 0.6rem;
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--color-danger);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  outline: none;
+  white-space: nowrap;
+}
+
+.delete-btn:hover {
+  background-color: var(--color-danger-dark);
+}
+
+.delete-btn:active {
+  background-color: var(--color-danger-dark);
+  transform: translateY(1px);
+}
+
+.delete-btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.35);
+}
+
+/* =============================================================================
+   INLINE MESSAGES
+   ============================================================================= */
+.message-error {
+  color: var(--color-error-text);
+  background-color: var(--color-error-bg);
+  border: 1px solid #fca5a5;
+  border-radius: var(--radius);
+  padding: var(--space-xs) var(--space-sm);
+}
+
+.message-success {
+  color: var(--color-success-text);
+  background-color: var(--color-success-bg);
+  border: 1px solid #86efac;
+  border-radius: var(--radius);
+  padding: var(--space-xs) var(--space-sm);
+}
+
+.message-info {
+  color: var(--color-info-text);
+  background-color: var(--color-info-bg);
+  border: 1px solid #93c5fd;
+  border-radius: var(--radius);
+  padding: var(--space-xs) var(--space-sm);
+}
+
+/* =============================================================================
+   EMPTY MESSAGE (.empty-message)
+   ============================================================================= */
+.empty-message {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  padding: var(--space-xl) var(--space-md);
+  font-style: italic;
+}
+
+/* =============================================================================
+   RESPONSIVE — Mobile first adjustments
+   ============================================================================= */
+
+/* Tablet and up (≥ 600px) */
+@media (min-width: 600px) {
+  #form-section form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+    align-items: end;
+  }
+
+  #form-section .form-group:last-of-type {
+    grid-column: 1 / -1;
+  }
+
+  #transaction-form button[type="submit"] {
+    grid-column: 1 / -1;
+    width: auto;
+    justify-self: start;
+  }
+}
+
+/* Desktop (≥ 900px) */
+@media (min-width: 900px) {
+  main {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Form and category sections side by side */
+  #form-section {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  #category-section {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  /* Summary and chart side by side */
+  #summary-section {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  #chart-section {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  /* Transaction list spans full width */
+  #list-section {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+}
+
+/* Small mobile (< 400px) */
+@media (max-width: 400px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #balance-display {
+    text-align: left;
+  }
+
+  .transaction-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .transaction-amount,
+  .transaction-date {
+    text-align: left;
+  }
+}
